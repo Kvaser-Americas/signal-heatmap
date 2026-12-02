@@ -53,50 +53,11 @@ Keep the downloaded file in its original `.tgz` format. If the download button i
 - **Project settings:** Save signal selection, list mode, sorting, and color-range mode in the CanKing project.
 - **Controlled refresh:** Update the display at up to 10 Hz while retaining the newest received value.
 
-## Quick start
-
-1. Leave **All loaded signals** enabled to see the available signals, or disable it to select a subset.
-2. Enter a name in **Filter signals** to narrow the display.
-3. Use **Order** to sort alphabetically or by value.
-4. Choose **List** or **Matrix** under **Layout**.
-5. Set the tile **Height** and, for a matrix, choose automatic or fixed **Columns**. Fixed column counts act as a maximum; the layout reduces columns when the pane is too narrow.
-6. Select the appropriate **Color range** for your task.
-
-## Understanding the colors
-
-**DBC range** uses each signal’s own valid DBC minimum and maximum. If an integer signal has unusable limits, the extension infers its representable physical range using its signal definition. This can produce a broad scale, so small live changes may have little visible effect.
-
-**Visible values** scales colors relative to the values currently visible on screen. It can help when DBC limits are absent or unhelpful, but large-magnitude signals can dominate the scale. Filtering or selecting a different subset can change the colors even when a particular signal’s value has not changed.
-
-Signals may have different units and ranges. Color alone does not establish comparable physical meaning, severity, or an alarm condition. Read the numeric values and scale alongside the colors.
-
-## Troubleshooting and limitations
-
-**No signals or values:** Confirm the DBC is loaded, its database node is connected to the correct CAN source, and the measurement is receiving matching traffic. The visible, live, and subscribed counts provide context about the displayed signals.
-
-**Most tiles have similar colors:** Check the range mode. In Visible values mode, one much larger signal can dominate the scale. In DBC range mode, a broad declared or inferred range can make small changes difficult to see.
-
-**Display appears slower than incoming traffic:** Display refreshes are capped at 10 Hz. This is a current-value display, not a view of every individual signal update.
-
-**An error appears:** Use the visible retry control if offered. Include the circumstances and CanKing version when reporting the problem.
-
-Validate your DBC, source connections, and displayed values for your application. This is example software for self-service use.
-
 ## Version 1.1.3
 
 The included documentation describes a fix for a CanKing 7.5 historical-frame timestamp issue that could blank the heatmap when a Signal Plot was open beside it. This version uses a compatibility-safe decoded-frame collector and normalized timestamps.
 
 Earlier updates added list/matrix layouts, tile heights, visible/live/subscribed counts, improved workspace resizing and online/offline handling, and a visible error-retry control.
-
-## Feedback and product support
-
-Where enabled, use this repository’s **Issues** tab to report problems or suggest improvements. Include your CanKing version, extension version, layout/range settings, and steps to reproduce the problem. A response or fix is not guaranteed. Do not include confidential databases, traffic, or customer data in public reports.
-
-For general Kvaser product information, downloads, and support resources, visit [kvaser.com](https://kvaser.com). This does not imply support for this example extension.
-
-## Distribution and licensing
-
-This repository distributes a built CanKing extension package. The supplied package is marked `UNLICENSED` and does not include an open-source license or the original development source project. Public download availability does not itself grant an open-source license. No additional license permissions are granted by this README.
 
 ---
 
